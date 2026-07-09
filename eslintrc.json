@@ -1,0 +1,50 @@
+"use client";
+
+import { Card } from "@/components/ui/card";
+import { features } from "@/lib/data";
+import { motion } from "framer-motion";
+import { Compass, GitBranch, ListTree, Radar, Users, Workflow, type LucideIcon } from "lucide-react";
+
+const icons: LucideIcon[] = [Compass, GitBranch, Users, Radar, Workflow, ListTree];
+
+export function Features() {
+  return (
+    <section className="px-6 py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-xl">
+          <p className="text-sm font-medium text-evergreen-600 dark:text-evergreen-300">What we deliver</p>
+          <h2 className="mt-3 text-balance font-display text-3xl text-ink sm:text-4xl">
+            Six disciplines, one coherent structure
+          </h2>
+          <p className="mt-4 text-ink-soft">
+            Each engagement draws from the same underlying toolkit, applied to wherever your organization
+            is straining right now.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, i) => {
+            const Icon = icons[i % icons.length];
+            return (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Card className="group h-full p-7 transition-transform duration-300 hover:-translate-y-1">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-evergreen-50 text-evergreen-600 dark:bg-evergreen-900/50 dark:text-evergreen-300">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="mt-5 font-display text-lg text-ink">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{feature.detail}</p>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
